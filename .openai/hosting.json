@@ -1,5 +1,8 @@
 {
   "project_id": "appgprj_6a9b835852ec8191b17ff98b1263d5da",
+  "static": {
+    "directory": "dist/client"
+  },
   "d1": null,
   "r2": null
 }
