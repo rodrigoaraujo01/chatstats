@@ -154,6 +154,9 @@ h2{font-size:clamp(37px,4vw,54px);line-height:1.08;letter-spacing:-2px;font-weig
 .round-link{width:120px;height:120px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--coral);transition:transform .2s;flex:none}
 .round-link:hover{transform:rotate(45deg)}
 .round-link svg{width:50px;height:50px}
+.download-round{flex-direction:column;gap:5px;font-size:12px;font-weight:750;letter-spacing:.6px}
+.download-round:hover{transform:translateY(-3px)}
+.download-round svg{width:32px;height:32px}
 .footer{padding-top:25px;padding-bottom:32px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:20px}
 .footer>span{font-size:13px;color:#766954}
 .footer>a:last-child{display:flex;gap:10px;font-size:13px}
