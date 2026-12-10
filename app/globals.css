@@ -250,3 +250,12 @@ h2{font-size:clamp(37px,4vw,54px);line-height:1.08;letter-spacing:-2px;font-weig
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* The privacy policy: one readable column on the site's paper. */
+.policy{max-width:760px;padding-top:40px;padding-bottom:96px}
+.policy h1{font-size:clamp(44px,5vw,64px);letter-spacing:-3px;margin:0 0 14px}
+.policy h2{font-size:22px;letter-spacing:-.6px;margin:44px 0 6px}
+.policy p{color:#4a4236;margin:10px 0}
+.policy a{border-bottom:1px solid}
+.policy-updated{font-size:13px!important;color:#766954!important}
+.policy-lead{font-size:20px!important;color:var(--ink)!important}
