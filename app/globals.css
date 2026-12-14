@@ -159,7 +159,13 @@ h2{font-size:clamp(37px,4vw,54px);line-height:1.08;letter-spacing:-2px;font-weig
 .download-round svg{width:32px;height:32px}
 .footer{padding-top:25px;padding-bottom:32px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:20px}
 .footer>span{font-size:13px;color:#766954}
-.footer>a:last-child{display:flex;gap:10px;font-size:13px}
+.footer>a:not(:first-child){display:flex;gap:10px;font-size:13px}
+/* Tailwind also has an `overline` utility, which draws a line above the text. */
+.overline{text-decoration:none}
+.nav-actions{display:flex;align-items:center;gap:26px}
+.language-switch{display:flex;gap:7px;font-size:13px;font-weight:650;color:#766954}
+.language-switch a[aria-current=page]{color:var(--ink);border-bottom:1px solid}
+.ticker-item{display:flex;align-items:center;gap:inherit}
 
 @media(min-width:1450px){.hero{padding-top:85px;padding-bottom:120px}
 .card-stage{transform:scale(1.08)}
@@ -184,6 +190,8 @@ h2{font-size:clamp(37px,4vw,54px);line-height:1.08;letter-spacing:-2px;font-weig
 .nav .wordmark{font-size:27px}
 .nav nav{display:none}
 .nav-cta{font-size:12px;gap:8px}
+.nav-actions{gap:14px}
+.language-switch{font-size:12px;gap:5px}
 .hero{display:flex;flex-direction:column;padding-top:38px;padding-bottom:35px;overflow:hidden}
 .hero h1{font-size:clamp(60px,12.5vw,88px);letter-spacing:-3.7px;line-height:.98;margin-top:24px}
 .hero-copy>p{max-width:470px;font-size:16px}
@@ -208,7 +216,7 @@ h2{font-size:clamp(37px,4vw,54px);line-height:1.08;letter-spacing:-2px;font-weig
 .category-tabs[data-slot=tabs-list]{gap:2px;width:100%;justify-content:space-between}
 .category-tabs [data-slot=tabs-trigger]{padding:10px 11px;font-size:12px}
 .sample-label{display:block;max-width:none;margin-top:16px;font-size:9px}
-.explore-panel{grid-template-columns:1fr;padding:28px 24px 38px;gap:36px;height:960px;min-height:960px}
+.explore-panel{grid-template-columns:minmax(0,1fr);padding:28px 24px 38px;gap:36px;height:960px;min-height:960px}
 .explore-copy h2{font-size:36px}
 .panel-number{margin-bottom:22px}
 .explore-copy ul{margin-bottom:24px}
@@ -230,6 +238,7 @@ h2{font-size:clamp(37px,4vw,54px);line-height:1.08;letter-spacing:-2px;font-weig
 .closing h2{font-size:48px}
 .closing .overline{font-size:8px;letter-spacing:1px}
 .round-link{height:70px;width:70px}
+.download-round{height:84px;width:84px;font-size:11px;letter-spacing:0}
 .round-link svg{height:32px;width:32px}
 .footer{flex-wrap:wrap}
 .footer>span{order:3;width:100%;font-size:12px}
@@ -243,7 +252,7 @@ h2{font-size:clamp(37px,4vw,54px);line-height:1.08;letter-spacing:-2px;font-weig
 .category-tabs [data-slot=tabs-trigger]{padding:10px 7px}
 .explore-panel{padding-left:16px;padding-right:16px;height:1000px;min-height:1000px}
 .closing h2{font-size:41px}
-.round-link{width:58px;height:58px}
+.round-link{width:76px;height:76px}
 .stat-card{padding:22px}
 }
 

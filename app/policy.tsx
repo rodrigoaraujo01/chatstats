@@ -90,10 +90,11 @@ function Wordmark() {
 
 export default function Policy({ lang }: { lang: Lang }) {
   const t = copy[lang];
+  const home = lang === 'pt' ? '/br' : '/';
   return (
     <>
       <header className="nav wrap">
-        <a href="/" aria-label={t.home}><Wordmark /></a>
+        <a href={home} aria-label={t.home}><Wordmark /></a>
         <a className="nav-cta" href={t.other.href} hrefLang={lang === 'pt' ? 'en' : 'pt-BR'}>{t.other.label}</a>
       </header>
       <main className="policy wrap" lang={lang === 'pt' ? 'pt-BR' : 'en'}>
@@ -113,8 +114,8 @@ export default function Policy({ lang }: { lang: Lang }) {
         ))}
       </main>
       <footer className="footer wrap">
-        <a href="/" aria-label={t.home}><Wordmark /></a>
-        <a href="/">{t.back}</a>
+        <a href={home} aria-label={t.home}><Wordmark /></a>
+        <a href={home}>{t.back}</a>
       </footer>
     </>
   );

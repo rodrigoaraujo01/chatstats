@@ -31,7 +31,7 @@ const translations = {
       { title: 'Open it in ChatStats.', text: 'Send the exported file to the iPhone app, choose the conversation, and explore the statistics.' },
       { title: 'Share the discovery.', text: 'Choose a card, decide what to show, and share it back with the people in the story.' },
     ],
-    closingOverline: "YOUR GROUP'S STORY", closingTitle: ["There's plenty", 'more to say.'], download: 'Download', footerLine: 'Your group, from another angle.', backToTop: 'Back to the top',
+    closingOverline: "YOUR GROUP'S STORY", closingTitle: ["There's plenty", 'more to say.'], download: 'Download', footerLine: 'Your group, from another angle.', backToTop: 'Back to the top', privacy: 'Privacy policy',
   },
   'pt-BR': {
     skip: 'Pular para o conteúdo', homeLabel: 'ChatStats, início', navLabel: 'Navegação principal', discoveriesNav: 'As descobertas', howNav: 'Como funciona', downloadApp: 'Baixar o app',
@@ -55,7 +55,7 @@ const translations = {
       { title: 'Abra no ChatStats.', text: 'Envie o arquivo exportado para o app no iPhone, escolha a conversa e explore as estatísticas.' },
       { title: 'Devolva a descoberta.', text: 'Selecione um card, escolha o que mostrar e compartilhe de volta com quem faz parte da história.' },
     ],
-    closingOverline: 'A HISTÓRIA DO SEU GRUPO', closingTitle: ['Ainda tem muito', 'assunto.'], download: 'Baixar', footerLine: 'O seu grupo, por outro ângulo.', backToTop: 'Voltar ao início',
+    closingOverline: 'A HISTÓRIA DO SEU GRUPO', closingTitle: ['Ainda tem muito', 'assunto.'], download: 'Baixar', footerLine: 'O seu grupo, por outro ângulo.', backToTop: 'Voltar ao início', privacy: 'Política de privacidade',
   },
 } as const;
 
@@ -69,7 +69,7 @@ function Card({ kind = 'people', hero = false, locale }: { kind?: string; hero?:
   return <article className={`stat-card ${kind} ${hero ? 'hero-card' : ''}`}>
     <div className="card-meta"><span>{metaName}</span><span>{date}</span></div>
     {kind === 'people' ? <><div className="eyebrow">{pt ? 'TOP FALANTES' : 'TOP TALKERS'}</div><h3>{pt ? 'A Bia não para' : "Bia won't stop"}<br />{pt ? 'de ' : ''}<em>{pt ? 'falar.' : 'talking.'}</em></h3><div className="big-stat">42<span>%</span></div><p className="lead-name">Bia · {thousands('4,200')} {pt ? 'mensagens' : 'messages'}</p><div className="rank"><div><i>2</i><span><b>Lucas</b><small><u style={{ width: '67%' }} /></small></span><strong>{thousands('2,800')}</strong></div><div><i>3</i><span><b>Rafa</b><small><u style={{ width: '45%' }} /></small></span><strong>{thousands('1,900')}</strong></div><div><i>4</i><span><b>Ana</b><small><u style={{ width: '26%' }} /></small></span><strong>{thousands('1,100')}</strong></div></div></>
-      : kind === 'rhythm' ? <><div className="eyebrow">{pt ? 'HORA DO DIA' : 'HOUR OF DAY'}</div><h3>{pt ? 'O grupo acorda' : 'The group wakes up'}<br />{pt ? 'às ' : 'at '}<em>{pt ? '20h.' : '8pm.'}</em></h3><div className="hour-chart" role="img" aria-label={pt ? 'Perfil ilustrativo de mensagens por hora, com pico às 20h' : 'Illustrative message profile by hour, peaking at 8pm'}>{hours.map((height, index) => <span key={index} style={{ height: `${height}%` }} className={index === 20 ? 'peak' : ''} />)}</div><div className="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div></>
+      : kind === 'rhythm' ? <><div className="eyebrow">{pt ? 'HORA DO DIA' : 'HOUR OF DAY'}</div><h3>{pt ? 'O grupo acorda' : 'The group'}<br />{pt ? 'às ' : 'wakes at '}<em>{pt ? '20h.' : '8pm.'}</em></h3><div className="hour-chart" role="img" aria-label={pt ? 'Perfil ilustrativo de mensagens por hora, com pico às 20h' : 'Illustrative message profile by hour, peaking at 8pm'}>{hours.map((height, index) => <span key={index} style={{ height: `${height}%` }} className={index === 20 ? 'peak' : ''} />)}</div><div className="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div></>
       : kind === 'emoji' ? <><div className="eyebrow">{pt ? 'EMOJI ASSINATURA' : 'SIGNATURE EMOJI'}</div><h3>{pt ? 'Tem emoji que' : 'Some emoji'}<br />{pt ? 'já tem ' : ''}<em>{pt ? 'dono.' : 'have an owner.'}</em></h3><div className="emoji-grid"><div><span>🫠</span><b>Bia</b></div><div><span>🤌</span><b>Lucas</b></div><div><span>👀</span><b>Rafa</b></div><div><span>✨</span><b>Ana</b></div></div><p className="shown-count">{pt ? '4 de 6 pessoas' : '4 of 6 people'}</p></>
       : <><div className="eyebrow">{pt ? 'QUEM PUXA ASSUNTO' : 'WHO STARTS'}</div><h3>{pt ? 'Sempre tem' : "There's always"}<br />{pt ? 'um ' : 'a '}<em>“{pt ? 'oi' : 'hi'}”.</em></h3><div className="duo-numbers"><div><span>Bia</span><strong>63<small>%</small></strong></div><div><span>Lucas</span><strong>37<small>%</small></strong></div></div><div className="split"><span /><span /></div></>}
     <div className="card-note">{kind === 'people' ? (pt ? 'Mensagens por pessoa · 10.000 no total.' : 'Messages per person · 10,000 in total.') : kind === 'rhythm' ? (pt ? 'Mensagens por hora do dia · 10.000 no período.' : 'Messages by hour of day · 10,000 in the period.') : kind === 'emoji' ? (pt ? 'O emoji que cada pessoa usa mais que todo mundo.' : 'The emoji each person uses more than everyone else.') : (pt ? 'Inícios de conversa depois de mais de 6h de silêncio.' : 'Conversation starts after more than 6h of silence.')}</div>
@@ -82,10 +82,10 @@ export function ChatStatsSite({ locale }: { locale: SiteLocale }) {
   const pt = locale === 'pt-BR';
   const discoveriesId = pt ? 'descobertas' : 'discoveries';
   const howId = pt ? 'como-funciona' : 'how-it-works';
-  const homeHref = pt ? '/br/' : '/';
+  const homeHref = pt ? '/br' : '/';
   return <div lang={locale}>
     <a className="skip" href="#main">{t.skip}</a>
-    <header className="nav wrap"><a href={homeHref} aria-label={t.homeLabel}><Wordmark /></a><nav aria-label={t.navLabel}><a href={`#${discoveriesId}`}>{t.discoveriesNav}</a><a href={`#${howId}`}>{t.howNav}</a></nav><div className="nav-actions"><div className="language-switch" aria-label={pt ? 'Selecionar idioma' : 'Select language'}><a href="/" lang="en" aria-current={pt ? undefined : 'page'}>EN</a><span>/</span><a href="/br/" lang="pt-BR" aria-current={pt ? 'page' : undefined}>PT</a></div><a className="nav-cta" href={appStoreUrl} target="_blank" rel="noopener noreferrer">{t.downloadApp} <ArrowUpRight size={17} /></a></div></header>
+    <header className="nav wrap"><a href={homeHref} aria-label={t.homeLabel}><Wordmark /></a><nav aria-label={t.navLabel}><a href={`#${discoveriesId}`}>{t.discoveriesNav}</a><a href={`#${howId}`}>{t.howNav}</a></nav><div className="nav-actions"><div className="language-switch" aria-label={pt ? 'Selecionar idioma' : 'Select language'}><a href="/" lang="en" aria-current={pt ? undefined : 'page'}>EN</a><span>/</span><a href="/br" lang="pt-BR" aria-current={pt ? 'page' : undefined}>PT</a></div><a className="nav-cta" href={appStoreUrl} target="_blank" rel="noopener noreferrer">{t.downloadApp} <ArrowUpRight size={17} /></a></div></header>
     <main id="main">
       <section className="hero wrap"><div className="hero-copy"><div className="overline"><span className="live-dot" /> {t.heroOverline}</div><h1>{t.heroTitle[0]}<br />{t.heroTitle[1]}<br /><em>{t.heroTitle[2]}</em></h1><p>{t.heroText}</p><a className="app-store-link" href={appStoreUrl} target="_blank" rel="noopener noreferrer" aria-label={t.appStoreLabel}><img src="/downloadAppStore.svg" width="200" height="67" alt={t.appStoreAlt} /></a><div className="platform"><Smartphone size={15} /> {t.platform} <span>·</span> {t.chatTypes}</div></div><div className="card-stage"><div className="back-card"><Card kind="rhythm" hero locale={locale} /></div><div className="front-card"><Card hero locale={locale} /></div><span className="stage-note">{t.stageNote} <MoveUpRight size={24} /></span><div className="reaction">{t.reaction}</div></div></section>
       <div className="ticker" aria-label={t.tickerLabel}><div>{t.ticker.map((item, index) => <span className="ticker-item" key={item}><span>{item}</span>{index < t.ticker.length - 1 && <i>✳</i>}</span>)}</div></div>
@@ -95,6 +95,6 @@ export function ChatStatsSite({ locale }: { locale: SiteLocale }) {
       <section className="how wrap" id={howId}><div className="section-tag">{t.howTag}</div><h2>{t.howTitle[0]}<br /><em>{t.howTitle[1]}</em></h2><div className="steps">{t.steps.map((step, index) => <article key={step.title}><span>0{index + 1} <ArrowUpRight /></span><h3>{step.title}</h3><p>{step.text}</p></article>)}</div></section>
       <section className="closing wrap"><div><span className="overline">{t.closingOverline}</span><h2>{t.closingTitle[0]}<br /><em>{t.closingTitle[1]}</em></h2></div><a className="round-link download-round" href={appStoreUrl} target="_blank" rel="noopener noreferrer" aria-label={t.appStoreLabel}><Smartphone /><span>{t.download}</span></a></section>
     </main>
-    <footer className="footer wrap"><a href={homeHref} aria-label={t.backToTop}><Wordmark /></a><span>{t.footerLine}</span><a href={`#${howId}`}>{t.howNav} <ArrowUpRight size={15} /></a></footer>
+    <footer className="footer wrap"><a href={homeHref} aria-label={t.backToTop}><Wordmark /></a><span>{t.footerLine}</span><a href={pt ? '/privacidade' : '/privacy-policy'}>{t.privacy}</a><a href={`#${howId}`}>{t.howNav} <ArrowUpRight size={15} /></a></footer>
   </div>;
 }
