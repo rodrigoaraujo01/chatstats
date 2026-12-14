@@ -214,14 +214,17 @@ h2{font-size:clamp(37px,4vw,54px);line-height:1.08;letter-spacing:-2px;font-weig
 .section-tag{font-size:10px;margin-bottom:20px}
 .explorer-top{display:block}
 .category-tabs[data-slot=tabs-list]{gap:2px;width:100%;justify-content:space-between}
-.category-tabs [data-slot=tabs-trigger]{padding:10px 11px;font-size:12px}
-.sample-label{display:block;max-width:none;margin-top:16px;font-size:9px}
-.explore-panel{grid-template-columns:minmax(0,1fr);padding:28px 24px 38px;gap:36px;height:960px;min-height:960px}
-.explore-copy h2{font-size:36px}
-.panel-number{margin-bottom:22px}
-.explore-copy ul{margin-bottom:24px}
-.explore-copy p{font-size:15px}
-.explore-card{transform:rotate(2deg)}
+.category-tabs[data-slot=tabs-list]{flex-wrap:nowrap}
+.category-tabs [data-slot=tabs-trigger]{padding:10px 8px;font-size:12px}
+.explorer-top{padding-bottom:12px}
+.sample-label{display:block;max-width:none;margin-top:8px;font-size:9px}
+.explore-panel{grid-template-columns:minmax(0,1fr);padding:22px 20px;gap:14px;height:auto;min-height:0;margin-top:6px}
+/* The tabs and the card they switch have to fit on one phone screen. */
+.panel-number,.explore-copy ul,.explore-copy .text-link{display:none}
+.explore-copy h2{font-size:27px;letter-spacing:-1px}
+.explore-copy p{font-size:14px;line-height:1.45;margin:10px 0 0;min-height:4.35em}
+.explore-card{transform:rotate(2deg);zoom:.73}
+.explore-card .stat-card{height:484px;min-height:484px}
 .stat-card{max-width:100%}
 .explorer{padding-bottom:65px}
 .share-section{padding:60px 0}
@@ -249,8 +252,8 @@ h2{font-size:clamp(37px,4vw,54px);line-height:1.08;letter-spacing:-2px;font-weig
 .front-card{left:8px}
 .back-card{right:-30px}
 .hero-card{width:245px}
-.category-tabs [data-slot=tabs-trigger]{padding:10px 7px}
-.explore-panel{padding-left:16px;padding-right:16px;height:1000px;min-height:1000px}
+.category-tabs [data-slot=tabs-trigger]{padding:10px 5px}
+.explore-panel{padding-left:16px;padding-right:16px}
 .closing h2{font-size:41px}
 .round-link{width:76px;height:76px}
 .stat-card{padding:22px}
@@ -268,3 +271,6 @@ h2{font-size:clamp(37px,4vw,54px);line-height:1.08;letter-spacing:-2px;font-weig
 .policy a{border-bottom:1px solid}
 .policy-updated{font-size:13px!important;color:#766954!important}
 .policy-lead{font-size:20px!important;color:var(--ink)!important}
+
+@media(max-width:350px){.category-tabs[data-slot=tabs-list]{flex-wrap:wrap;justify-content:flex-start}
+}

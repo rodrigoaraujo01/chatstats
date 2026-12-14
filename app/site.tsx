@@ -16,7 +16,7 @@ const translations = {
     appStoreLabel: 'Download ChatStats on the App Store', appStoreAlt: 'Download on the App Store', platform: 'Made for iPhone', chatTypes: 'Groups and one-to-one chats', stageNote: 'the numbers tell all.', reaction: '“called it 😂”',
     tickerLabel: 'People, rhythms, emoji, and stories', ticker: ['WHO TALKS', 'WHEN IT HAPPENS', 'WHAT YOU SEND', 'WHO STARTS IT'],
     introTag: '01 / THE DISCOVERIES', introTitle: ['The numbers reveal', 'the group you already know.'], introText: 'ChatStats reveals the rhythm, personalities, and surprises that were already inside every conversation.',
-    tabs: ['The people', 'The rhythm', 'The emoji', 'Just the two of you'], sampleLabel: 'PREVIEWS WITH ILLUSTRATIVE DATA',
+    tabs: ['The people', 'The rhythm', 'The emoji', 'Just you two'], sampleLabel: 'PREVIEWS WITH ILLUSTRATIVE DATA',
     panels: [
       { id: 'people', no: '01', title: 'Every group has', accent: 'a leading voice.', text: 'See who sends the most messages, who writes a novel in every reply, and how each person takes part.', items: ['Rankings with everyone', 'Messages, words, and much more', 'One period or the whole story'] },
       { id: 'rhythm', no: '02', title: 'You have', accent: 'your own schedule.', text: 'Discover the hours, days, and months when the conversation comes alive, from lunch to after midnight.', items: ['Activity by hour, day, and month', 'Comparisons between periods', 'The day that broke the record'] },
