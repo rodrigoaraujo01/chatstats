@@ -20,7 +20,7 @@ export const metadata: Metadata = recapSeason ? recap : regular;
 
 // Phones and browsers in Portuguese go to /br (press links point here). Coming from our own pages,
 // as with the EN switch, means the visitor chose English: stay.
-const toPortuguese = `if(/^pt/i.test(navigator.language)&&document.referrer.indexOf(location.origin+'/')!==0)location.replace('/br'+location.search+location.hash)`;
+const toPortuguese = `if(/^pt/i.test(navigator.language)&&document.referrer.indexOf(location.origin+'/')!==0){try{sessionStorage.setItem('source',document.referrer)}catch(e){}location.replace('/br'+location.search+location.hash)}`;
 
 export default function Page() {
   return <><script dangerouslySetInnerHTML={{ __html: toPortuguese }} /><ChatStatsSite locale="en" /></>;

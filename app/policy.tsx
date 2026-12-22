@@ -15,7 +15,7 @@ const copy = {
     back: 'Voltar ao site',
     other: { href: '/privacy-policy', label: 'Read in English' },
     title: 'Política de privacidade',
-    updated: 'Atualizada em 9 de dezembro de 2026, para o ChatStats 2.0.',
+    updated: 'Atualizada em 22 de dezembro de 2026.',
     lead: 'O ChatStats lê as conversas que você exporta do WhatsApp e transforma em estatísticas. Tudo acontece no seu iPhone. O app não tem servidor, não pede conta e não coleta nem compartilha dados de quem usa.',
     sections: [
       ['O que o app lê', [
@@ -41,6 +41,9 @@ const copy = {
       ['Apagar seus dados', [
         'Deslize uma conversa para a esquerda na lista para apagá-la, com todas as pessoas e números dela, ou use Ajustes → Apagar todas as conversas. Apagar o app remove tudo.',
       ]],
+      ['Este site', [
+        'O site chatstats.app, separado do app, conta visitas com o Cloudflare Web Analytics: página aberta, site de origem, país, navegador e tempo de carregamento. Não usa cookies. Suas conversas nunca passam pelo site.',
+      ]],
       ['Mudanças e contato', [
         'Se o app passar a tratar dados de outra forma, esta página muda antes. Dúvidas: ',
       ]],
@@ -51,7 +54,7 @@ const copy = {
     back: 'Back to the site',
     other: { href: '/privacidade', label: 'Ler em português' },
     title: 'Privacy policy',
-    updated: 'Updated 9 December 2026, for ChatStats 2.0.',
+    updated: 'Updated 22 December 2026.',
     lead: 'ChatStats reads the WhatsApp chats you export and turns them into statistics. All of it happens on your iPhone. The app has no server, asks for no account, and collects and shares no data about the people who use it.',
     sections: [
       ['What the app reads', [
@@ -76,6 +79,9 @@ const copy = {
       ]],
       ['Deleting your data', [
         'Swipe a chat left in the list to delete it, with all its people and numbers, or use Settings → Delete all chats. Deleting the app removes everything.',
+      ]],
+      ['This website', [
+        'The chatstats.app website, separate from the app, counts visits with Cloudflare Web Analytics: page opened, referring site, country, browser and loading time. It uses no cookies. Your chats never pass through the website.',
       ]],
       ['Changes and contact', [
         'If the app ever starts handling data differently, this page changes first. Questions: ',
