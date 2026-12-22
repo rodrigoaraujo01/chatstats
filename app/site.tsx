@@ -1,6 +1,8 @@
 'use client';
 
 import { ArrowRight, ArrowUpRight, Check, MessageCircle, MoveUpRight, Smartphone } from 'lucide-react';
+import { Recap } from './recap';
+import { recapSeason } from './season';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export type SiteLocale = 'en' | 'pt-BR';
@@ -31,6 +33,11 @@ const translations = {
       { title: 'Open it in ChatStats.', text: 'Send the exported file to the iPhone app, choose the conversation, and explore the statistics.' },
       { title: 'Share the discovery.', text: 'Choose a card, decide what to show, and share it back with the people in the story.' },
     ],
+    recapSteps: [
+      { title: 'Export the chat.', text: 'In WhatsApp, open the group info and choose “Export Chat” without media. Then pick ChatStats.' },
+      { title: 'Open the pack.', text: 'ChatStats deals your group’s 2026 on your iPhone. The first two cards are free.' },
+      { title: 'Send it to the group.', text: 'Send the whole recap, or just one card as a picture or a video. It opens inside WhatsApp.' },
+    ],
     closingOverline: "YOUR GROUP'S STORY", closingTitle: ["There's plenty", 'more to say.'], download: 'Download', footerLine: 'Your group, from another angle.', backToTop: 'Back to the top', privacy: 'Privacy policy',
   },
   'pt-BR': {
@@ -54,6 +61,11 @@ const translations = {
       { title: 'Exporte a conversa.', text: 'No WhatsApp, abra os dados do grupo ou contato e escolha “Exportar conversa”, sem mídia.' },
       { title: 'Abra no ChatStats.', text: 'Envie o arquivo exportado para o app no iPhone, escolha a conversa e explore as estatísticas.' },
       { title: 'Devolva a descoberta.', text: 'Selecione um card, escolha o que mostrar e compartilhe de volta com quem faz parte da história.' },
+    ],
+    recapSteps: [
+      { title: 'Exporte a conversa.', text: 'No WhatsApp, abra os dados do grupo e escolha “Exportar conversa”, sem mídia. Depois, escolha o ChatStats.' },
+      { title: 'Abra o pacote.', text: 'O ChatStats monta o 2026 do grupo no seu iPhone. As duas primeiras cartas são grátis.' },
+      { title: 'Mande no grupo.', text: 'Envie a retrospectiva inteira ou só uma carta, em imagem ou vídeo. Ela abre dentro do WhatsApp.' },
     ],
     closingOverline: 'A HISTÓRIA DO SEU GRUPO', closingTitle: ['Ainda tem muito', 'assunto.'], download: 'Baixar', footerLine: 'O seu grupo, por outro ângulo.', backToTop: 'Voltar ao início', privacy: 'Política de privacidade',
   },
@@ -83,16 +95,21 @@ export function ChatStatsSite({ locale }: { locale: SiteLocale }) {
   const discoveriesId = pt ? 'descobertas' : 'discoveries';
   const howId = pt ? 'como-funciona' : 'how-it-works';
   const homeHref = pt ? '/br' : '/';
+  const store = <a className="app-store-link" href={appStoreUrl} target="_blank" rel="noopener noreferrer" aria-label={t.appStoreLabel}><img src="/downloadAppStore.svg" width="200" height="67" alt={t.appStoreAlt} /></a>;
+  const HeroTitle = recapSeason ? 'h2' : 'h1';
+  const steps = recapSeason ? t.recapSteps : t.steps;
+  const header = <header className="nav wrap"><a href={homeHref} aria-label={t.homeLabel}><Wordmark /></a><nav aria-label={t.navLabel}><a href={`#${discoveriesId}`}>{t.discoveriesNav}</a><a href={`#${howId}`}>{t.howNav}</a></nav><div className="nav-actions"><div className="language-switch" aria-label={pt ? 'Selecionar idioma' : 'Select language'}><a href="/" lang="en" aria-current={pt ? undefined : 'page'}>EN</a><span>/</span><a href="/br" lang="pt-BR" aria-current={pt ? 'page' : undefined}>PT</a></div><a className="nav-cta" href={appStoreUrl} target="_blank" rel="noopener noreferrer">{t.downloadApp} <ArrowUpRight size={17} /></a></div></header>;
   return <div lang={locale}>
     <a className="skip" href="#main">{t.skip}</a>
-    <header className="nav wrap"><a href={homeHref} aria-label={t.homeLabel}><Wordmark /></a><nav aria-label={t.navLabel}><a href={`#${discoveriesId}`}>{t.discoveriesNav}</a><a href={`#${howId}`}>{t.howNav}</a></nav><div className="nav-actions"><div className="language-switch" aria-label={pt ? 'Selecionar idioma' : 'Select language'}><a href="/" lang="en" aria-current={pt ? undefined : 'page'}>EN</a><span>/</span><a href="/br" lang="pt-BR" aria-current={pt ? 'page' : undefined}>PT</a></div><a className="nav-cta" href={appStoreUrl} target="_blank" rel="noopener noreferrer">{t.downloadApp} <ArrowUpRight size={17} /></a></div></header>
+    {!recapSeason && header}
     <main id="main">
-      <section className="hero wrap"><div className="hero-copy"><div className="overline"><span className="live-dot" /> {t.heroOverline}</div><h1>{t.heroTitle[0]}<br />{t.heroTitle[1]}<br /><em>{t.heroTitle[2]}</em></h1><p>{t.heroText}</p><a className="app-store-link" href={appStoreUrl} target="_blank" rel="noopener noreferrer" aria-label={t.appStoreLabel}><img src="/downloadAppStore.svg" width="200" height="67" alt={t.appStoreAlt} /></a><div className="platform"><Smartphone size={15} /> {t.platform} <span>·</span> {t.chatTypes}</div></div><div className="card-stage"><div className="back-card"><Card kind="rhythm" hero locale={locale} /></div><div className="front-card"><Card hero locale={locale} /></div><span className="stage-note">{t.stageNote} <MoveUpRight size={24} /></span><div className="reaction">{t.reaction}</div></div></section>
+      {recapSeason && <div className="night">{header}<Recap locale={locale} store={store} /></div>}
+      <section className="hero wrap"><div className="hero-copy"><div className="overline"><span className="live-dot" /> {t.heroOverline}</div><HeroTitle className="hero-title">{t.heroTitle[0]}<br />{t.heroTitle[1]}<br /><em>{t.heroTitle[2]}</em></HeroTitle><p>{t.heroText}</p>{store}<div className="platform"><Smartphone size={15} /> {t.platform} <span>·</span> {t.chatTypes}</div></div><div className="card-stage"><div className="back-card"><Card kind="rhythm" hero locale={locale} /></div><div className="front-card"><Card hero locale={locale} /></div><span className="stage-note">{t.stageNote} <MoveUpRight size={24} /></span><div className="reaction">{t.reaction}</div></div></section>
       <div className="ticker" aria-label={t.tickerLabel}><div>{t.ticker.map((item, index) => <span className="ticker-item" key={item}><span>{item}</span>{index < t.ticker.length - 1 && <i>✳</i>}</span>)}</div></div>
       <section className="intro wrap" id={discoveriesId}><div className="section-tag">{t.introTag}</div><div className="intro-grid"><h2>{t.introTitle[0]}<br /><em>{t.introTitle[1]}</em></h2><p>{t.introText}</p></div></section>
       <section className="explorer wrap" id="explore"><Tabs defaultValue="people"><div className="explorer-top"><TabsList className="category-tabs">{['people', 'rhythm', 'emoji', 'duo'].map((value, index) => <TabsTrigger value={value} key={value}>{t.tabs[index]}</TabsTrigger>)}</TabsList><span className="sample-label">{t.sampleLabel}</span></div>{t.panels.map(panel => <TabsContent value={panel.id} key={panel.id}><div className={`explore-panel panel-${panel.id}`}><div className="explore-copy"><span className="panel-number">/{panel.no}</span><h2>{panel.title}<br /><em>{panel.accent}</em></h2><p>{panel.text}</p><ul>{panel.items.map(item => <li key={item}><Check size={16} />{item}</li>)}</ul><a href={appStoreUrl} target="_blank" rel="noopener noreferrer" className="text-link">{t.downloadChatStats} <ArrowRight size={19} /></a></div><div className="explore-card"><Card kind={panel.id} locale={locale} /></div></div></TabsContent>)}</Tabs></section>
       <section className="share-section"><div className="wrap share-grid"><div><div className="section-tag">{t.shareTag}</div><h2>{t.shareTitle[0]}<br /><em>{t.shareTitle[1]}</em></h2><p>{t.shareText}</p><a href={appStoreUrl} target="_blank" rel="noopener noreferrer" className="button cream">{t.appStoreButton} <ArrowUpRight size={20} /></a></div><div className="conversation" aria-label={t.conversationLabel}><div className="chat-context"><MessageCircle size={18} /><span>{t.conversationName}</span><span>{t.peopleCount}</span></div><div className="sent-card"><span>{t.sentEyebrow}</span><strong>{t.sentText[0]}<br />{t.sentText[1]}</strong><Wordmark /></div><div className="bubble"><b>Lucas</b><p>{t.lucasReply}</p><span>20:41</span></div><div className="bubble reply"><b>Bia</b><p>{t.biaReply}</p><span>20:42</span></div><span className="chat-caption">{t.chatCaption}</span></div></div></section>
-      <section className="how wrap" id={howId}><div className="section-tag">{t.howTag}</div><h2>{t.howTitle[0]}<br /><em>{t.howTitle[1]}</em></h2><div className="steps">{t.steps.map((step, index) => <article key={step.title}><span>0{index + 1} <ArrowUpRight /></span><h3>{step.title}</h3><p>{step.text}</p></article>)}</div></section>
+      <section className="how wrap" id={howId}><div className="section-tag">{t.howTag}</div><h2>{t.howTitle[0]}<br /><em>{t.howTitle[1]}</em></h2><div className="steps">{steps.map((step, index) => <article key={step.title}><span>0{index + 1} <ArrowUpRight /></span><h3>{step.title}</h3><p>{step.text}</p></article>)}</div></section>
       <section className="closing wrap"><div><span className="overline">{t.closingOverline}</span><h2>{t.closingTitle[0]}<br /><em>{t.closingTitle[1]}</em></h2></div><a className="round-link download-round" href={appStoreUrl} target="_blank" rel="noopener noreferrer" aria-label={t.appStoreLabel}><Smartphone /><span>{t.download}</span></a></section>
     </main>
     <footer className="footer wrap"><a href={homeHref} aria-label={t.backToTop}><Wordmark /></a><span>{t.footerLine}</span><a href={pt ? '/privacidade' : '/privacy-policy'}>{t.privacy}</a><a href={`#${howId}`}>{t.howNav} <ArrowUpRight size={15} /></a></footer>
